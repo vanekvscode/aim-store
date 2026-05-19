@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sneaker Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header">
+  <h1>AIM SHOP</h1>
+  <nav>
+    <button onclick="showPage('home')">Главная</button>
+    <button onclick="showPage('catalog')">Каталог</button>
+    <button onclick="showPage('cart')">
+      Корзина (<span id="count">0</span>)
+    </button>
+  </nav>
+</header>
+
+<main>
+  <!-- Главная -->
+  <section id="home" class="page home">
+  <div class="home-left">
+    <h2>
+      JUST<br />
+      WEAR<br />
+      IT.
+    </h2>
+
+    <p>
+      Премиальные кроссовки.  
+      Лимитированные дропы.  
+      Быстрая доставка.
+    </p>
+
+    <button class="main-btn" onclick="showPage('catalog')">
+      SHOP NOW
+    </button>
+  </div>
+
+  <!-- <div class="home-right">
+    <img src="https://i.imgur.com/8QfQX4G.png" alt="Sneaker" />
+  </div> -->
+</section>
+
+  <!-- Каталог -->
+  <section id="catalog" class="page hidden">
+  <h2>Каталог</h2>
+  <select id="category-filter">
+  <option value="all">Все категории</option>
+
+  <option value="Мужские">Мужские</option>
+
+  <option value="Женские">Женские</option>
+
+  <option value="Детские">Детские</option>
+
+  <option value="Аксессуары">
+    Аксессуары
+  </option>
+</select>
+<select id="size-filter">
+    <option value="all">Все размеры</option>
+    <option value="36">32</option>
+    <option value="36">33</option>
+    <option value="36">34</option>
+    <option value="36">35</option>
+    <option value="36">36</option>
+    <option value="37">37</option>
+    <option value="38">38</option>
+    <option value="39">39</option>
+    <option value="40">40</option>
+    <option value="41">41</option>
+    <option value="42">42</option>
+    <option value="43">43</option>
+    <option value="44">44</option>
+  </select>
+  <div id="catalog-items"></div>
+</section>
+
+  <!-- Корзина -->
+  <section id="cart" class="page hidden">
+  <h2>Корзина</h2>
+  <div id="cart-items"></div>
+  <div>
+    <input id="tgId" placeholder="Telegram ID" />
+  </div>
+  <div>
+    <input id="deliveryAddress" placeholder="Адрес доставки" />
+  </div>
+  <div>
+    <select id="paymentMethod">
+      <option value="card">
+        Оплата картой
+      </option>
+
+      <option value="cash">
+        Оплата наличными
+      </option>
+    </select>
+  </div>
+
+  <button
+  id="checkout-btn"
+  class="main-btn"
+  >
+    Оформить заказ
+  </button>
+
+</section>
+</main>
+
+<script type="module" src="app.js"></script>
+<div id="toast">Добавлено в корзину</div>
+<div id="modal" class="modal hidden" onclick="closeModal(event)">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+
+    <img id="modal-img" />
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+    <strong id="modal-price"></strong>
+    <div class="sizes" id="sizes"></div>
+    <button id="modal-btn" class="main-btn">В корзину</button>
+  </div>
+</div>
+
+</body>
+</html>
